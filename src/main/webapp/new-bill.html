@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Bill - Cafeteria</title>
+    <link rel="stylesheet" href="resources/css/shared.css">
+    <link rel="stylesheet" href="resources/css/new-bill.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Cafeteria Manager</div>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li class="dropdown">
+                <a href="#" class="dropbtn" class="active">Bill Management ▾</a>
+                <div class="dropdown-content">
+                    <a href="new-bill.html" class="active">New Bill</a>
+                    <a href="print-bill.html">Print Bill</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="container main-content">
+        <div class="header-split">
+            <h1>Create New Bill</h1>
+            <div class="bill-meta">
+                <span id="billNumber">Bill No: #----</span>
+            </div>
+        </div>
+
+        <div class="billing-area">
+            <h2>Program Details</h2>
+            <div class="card program-card">
+                <form id="programForm" class="program-grid">
+                    <div class="form-group">
+                        <label for="programUid">Program UID</label>
+                        <input type="text" id="programUid" placeholder="Enter program UID">
+                    </div>
+                    <div class="form-group">
+                        <label for="programName">Program Name</label>
+                        <input type="text" id="programName" placeholder="Enter program name">
+                    </div>
+                    <div class="form-group">
+                        <label for="coordinatorName">Coordinator Name</label>
+                        <input type="text" id="coordinatorName" placeholder="Enter coordinator name">
+                    </div>
+                    <div class="form-group">
+                        <label for="programDate">Program Date</label>
+                        <input type="date" id="programDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="programTime">Program Time</label>
+                        <input type="time" id="programTime">
+                    </div>
+                </form>
+            </div>
+
+            <div class="billing-row">
+                <div class="item-selector">
+                    <h2>Add Items</h2>
+                    <div class="card">
+                        <form id="addItemForm">
+                            <div class="form-group">
+                                <label for="itemSelect">Select Item</label>
+                                <select id="itemSelect" required>
+                                    <option value="" disabled selected>-- Select an Item --</option>
+                                    <!-- Populated via JS -->
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="itemQty">Quantity</label>
+                                <input type="number" id="itemQty" value="1" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="rateTypeSelect">Rate Type</label>
+                                <select id="rateTypeSelect" required>
+                                    <option value="a" selected>A-Rate</option>
+                                    <option value="b">B-Rate</option>
+                                    <option value="c">C-Rate</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Price</label>
+                                <input type="text" id="displayPrice" disabled placeholder="₹0.00">
+                            </div>
+                            <button type="submit" class="btn btn-primary full-width">Add to Bill</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="bill-preview">
+                    <h2>Current Bill</h2>
+                    <div class="card">
+                        <table id="billTable">
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Qty</th>
+                                    <th>Price</th>
+                                    <th>Total</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Bill items row -->
+                            </tbody>
+                        </table>
+
+                        <div id="billEmptyState" class="empty-bill">
+                            Add items to start billing
+                        </div>
+
+                        <div class="bill-footer">
+                            <div class="grand-total">
+                                Total: <span id="grandTotal">₹0.00</span>
+                            </div>
+                            <button id="generateBillBtn" class="btn btn-primary" disabled>Generate Bill</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="resources/js/shared.js"></script>
+    <script src="resources/js/new-bill.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Management - Cafeteria</title>
+
+    <link rel="stylesheet" href="resources/css/shared.css">
+    <link rel="stylesheet" href="resources/css/menu.css">
+
+    <!-- Link JS -->
+    <script defer src="resources/js/menu.js"></script>
+</head>
+
+<body class="menu-page">
+
+    <nav class="navbar">
+        <div class="nav-brand">Cafeteria Manager</div>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="menu.html" class="active">Menu</a></li>
+        </ul>
+    </nav>
+
+    <div class="container main-content">
+        <div class="page-header">
+            <h1>Menu Items</h1>
+            <button class="btn btn-primary" id="openAddModalBtn">+ Add New Item</button>
+        </div>
+
+        <div class="table-container glass-card">
+            <table id="menuTable">
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Item Code</th>
+                        <th>Item Name</th>
+                        <th>A-Rate (₹)</th>
+                        <th>B-Rate (₹)</th>
+                        <th>C-Rate (₹)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <div id="emptyState" class="empty-state" style="display:none;">No items found.</div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Add Menu Item</h2>
+
+            <form id="addItemForm" method="POST" action="http://localhost:8080/api/menu/save">
+                <label>Item Code</label>
+                <input type="number" id="itemCode" name="itemCode" required>
+
+                <label>Item Name</label>
+                <input type="text" id="itemName" name="itemName" required>
+
+                <label>A-Rate</label>
+                <input type="number" id="itemRateA" name="aRate" required step="0.01">
+
+                <label>B-Rate</label>
+                <input type="number" id="itemRateB" name="bRate" required step="0.01">
+
+                <label>C-Rate</label>
+                <input type="number" id="itemRateC" name="cRate" required step="0.01">
+
+                <button type="submit" class="btn btn-primary">Add Item</button>
+                <button type="button" class="btn cancel-btn" id="cancelBtn">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

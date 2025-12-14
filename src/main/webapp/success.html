@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Success</title>
+    <link rel="stylesheet" href="resources/css/shared.css">
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1f2937, #0f172a);
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        .card {
+            background: #ecfdf3;
+            color: #166534;
+            padding: 32px 28px;
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(22, 101, 52, 0.18);
+            text-align: center;
+            width: 100%;
+            max-width: 420px;
+            border: 1px solid #bbf7d0;
+        }
+        h1 {
+            margin: 0 0 12px 0;
+            color: #15803d;
+        }
+        p {
+            margin: 0 0 24px 0;
+            color: #166534;
+        }
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .btn-primary {
+            background: #15803d;
+            color: #f8fafc;
+        }
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #111827;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Login Successful</h1>
+        <p>You are now signed in. Continue to the home dashboard.</p>
+        <div class="actions">
+            <a class="btn btn-primary" href="home.html">Go to Home</a>
+            <a class="btn btn-secondary" href="index.html">Logout</a>
+        </div>
+    </div>
+</body>
+</html>
+
